@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 
 @tailwind base;
@@ -19,19 +19,14 @@
   --cv-dark-purple: #5820D6;
   --cv-orange: #FF6A00;
 
-  --background: #14D9F5;
-  --foreground: #050505;
+
+  /* DARK FESTIVAL */
+
+  --background: #07000F;
+  --foreground: #FFE51A;
 
 }
 
-
-
-.dark {
-
-  --background: #050505;
-  --foreground: #ffffff;
-
-}
 
 
 
@@ -46,6 +41,8 @@
 
 
 
+
+
 html {
 
   scroll-behavior:smooth;
@@ -54,17 +51,22 @@ html {
 
 
 
+
+
 body {
 
   background:
   var(--background);
 
+
   color:
   var(--foreground);
+
 
   font-family:
   'Poppins',
   sans-serif;
+
 
   overflow-x:hidden;
 
@@ -72,7 +74,13 @@ body {
 
 
 
-/* títulos de festival */
+
+
+
+/* ==========================
+   FONTES FESTIVAL
+========================== */
+
 
 .cv-title {
 
@@ -80,27 +88,399 @@ body {
   'Anton',
   sans-serif;
 
+
   text-transform:
   uppercase;
 
+
   letter-spacing:
-  0.03em;
+  .05em;
 
 }
 
 
 
-/* textura estilo pôster */
+
+.cv-display {
+
+  font-family:
+  'Bebas Neue',
+  sans-serif;
+
+
+  text-transform:
+  uppercase;
+
+}
+
+
+
+
+
+
+
+/* ==========================
+   TEXTURA DE CARTAZ
+========================== */
+
 
 .halftone {
 
   background-image:
   radial-gradient(
-    rgba(0,0,0,.15) 1px,
+    rgba(255,229,26,.15) 1px,
     transparent 1px
   );
 
+
   background-size:
   8px 8px;
+
+}
+
+
+
+
+
+
+
+/* ==========================
+   HEADER PREMIUM
+========================== */
+
+
+.cv-header-button {
+
+
+  min-height:
+  56px;
+
+
+  padding-left:
+  22px;
+
+
+  padding-right:
+  22px;
+
+
+  border-radius:
+  18px;
+
+
+  display:flex;
+
+
+  align-items:center;
+
+
+  justify-content:center;
+
+
+  gap:10px;
+
+
+  font-weight:900;
+
+
+  letter-spacing:.05em;
+
+
+  transition:.3s ease;
+
+
+}
+
+
+
+
+.cv-header-button:hover {
+
+
+  transform:
+  translateY(-3px)
+  scale(1.05);
+
+
+}
+
+
+
+
+
+.cv-accessibility {
+
+
+  background:
+  rgba(20,217,245,.15);
+
+
+  border:
+  1px solid #14D9F5;
+
+
+  color:
+  #14D9F5;
+
+
+  box-shadow:
+  0 0 25px rgba(20,217,245,.2);
+
+
+}
+
+
+
+
+
+
+.cv-menu-button {
+
+
+  background:
+  rgba(255,60,168,.15);
+
+
+  border:
+  1px solid #FF3CA8;
+
+
+  color:
+  #FF3CA8;
+
+
+  box-shadow:
+  0 0 25px rgba(255,60,168,.2);
+
+
+}
+
+
+
+
+
+
+
+.cv-dark-button {
+
+
+  background:
+  rgba(155,116,247,.15);
+
+
+  border:
+  1px solid #9B74F7;
+
+
+  color:
+  #DCCFFF;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================
+   ANIMAÇÃO BARCO
+========================== */
+
+
+.boat-animation {
+
+  animation:
+  boatMove
+  4s
+  ease-in-out
+  infinite;
+
+}
+
+
+
+
+
+
+.wave-animation {
+
+  animation:
+  waveMove
+  3s
+  ease-in-out
+  infinite;
+
+}
+
+
+
+
+
+
+
+@keyframes boatMove {
+
+
+  0% {
+
+    transform:
+    translate(0,0);
+
+  }
+
+
+  50% {
+
+    transform:
+    translate(8px,-8px);
+
+  }
+
+
+  100% {
+
+    transform:
+    translate(0,0);
+
+  }
+
+
+}
+
+
+
+
+
+
+
+@keyframes waveMove {
+
+
+  0% {
+
+    transform:
+    translateX(0);
+
+  }
+
+
+  50% {
+
+    transform:
+    translateX(20px);
+
+  }
+
+
+  100% {
+
+    transform:
+    translateX(0);
+
+  }
+
+
+}
+
+
+
+
+
+
+
+/* ==========================
+   CONFETES
+========================== */
+
+
+.confetti {
+
+
+  position:absolute;
+
+
+  font-size:30px;
+
+
+  animation:
+  floatConfetti
+  5s
+  infinite
+  ease-in-out;
+
+
+}
+
+
+
+
+@keyframes floatConfetti {
+
+
+  0% {
+
+    transform:
+    translateY(0)
+    rotate(0deg);
+
+  }
+
+
+  50% {
+
+    transform:
+    translateY(-40px)
+    rotate(180deg);
+
+  }
+
+
+  100% {
+
+    transform:
+    translateY(0)
+    rotate(360deg);
+
+  }
+
+
+}
+
+
+
+
+
+
+
+
+/* ==========================
+   RESPONSIVO
+========================== */
+
+
+@media(max-width:768px){
+
+
+  .cv-header-button {
+
+
+    min-height:
+    60px;
+
+
+    min-width:
+    60px;
+
+
+    padding:
+    0 16px;
+
+
+  }
+
 
 }

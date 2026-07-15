@@ -5,20 +5,16 @@ import { useEffect, useState } from "react";
 
 export default function Header() {
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen,setMenuOpen] = useState(false);
+  const [scrolled,setScrolled] = useState(false);
 
 
 
-  useEffect(() => {
+  useEffect(()=>{
 
-    function handleScroll() {
+    function handleScroll(){
 
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
 
     }
 
@@ -29,7 +25,7 @@ export default function Header() {
     );
 
 
-    return () => {
+    return()=>{
 
       window.removeEventListener(
         "scroll",
@@ -39,167 +35,100 @@ export default function Header() {
     };
 
 
-  }, []);
+  },[]);
+
 
 
 
 
   return (
 
-    <header
+<header
 
-      className={`
-      fixed
-      top-0
-      left-0
-      w-full
-      h-24
-      z-[100]
-      px-6
-      flex
-      items-center
+className={`
 
-      transition-colors
-      duration-300
+fixed
+top-0
+left-0
 
-      ${
-        scrolled
-        ? "bg-black/60 backdrop-blur-xl shadow-xl"
-        : "bg-transparent"
-      }
+w-full
 
-      `}
+z-[100]
 
-    >
+px-3
+md:px-6
 
+pt-4
 
 
-      <nav
+transition-all
 
-        className="
-        w-full
-        max-w-7xl
-        mx-auto
-        flex
-        items-center
-        justify-between
-        rounded-2xl
-        border
-        border-white/20
-        bg-white/10
-        backdrop-blur-xl
-        px-6
-        py-4
-        text-white
-        "
 
-      >
+${
 
+scrolled
 
+?
 
+"scale-[0.98]"
 
-        {/* LOGO */}
+:
 
-        <div
-          className="
-          flex
-          items-center
-          gap-3
-          "
-        >
+""
 
-          <div
-            className="
-            text-4xl
-            "
-          >
-            ⛵
-          </div>
+}
 
+`}
 
+>
 
-          <div>
 
-            <h1
-              className="
-              font-black
-              text-lg
-              leading-none
-              "
-            >
-              COPA VELA
-            </h1>
 
 
-            <p
-              className="
-              text-xs
-              tracking-[0.25em]
-              text-white/70
-              "
-            >
-              PAULO AFONSO 2026
-            </p>
+<nav
 
+className="
 
-          </div>
+max-w-7xl
 
+mx-auto
 
-        </div>
 
+rounded-[28px]
 
 
+border
 
+border-[#FFE51A]/30
 
 
-        {/* MENU DESKTOP */}
+bg-[#07000F]/85
 
 
-        <div
+backdrop-blur-xl
 
-          className="
-          hidden
-          md:flex
-          items-center
-          gap-8
-          text-sm
-          "
 
-        >
+shadow-[0_0_40px_rgba(255,60,168,.15)]
 
 
-          <a className="hover:text-yellow-400 transition cursor-pointer">
-            Programação
-          </a>
+px-4
+md:px-6
 
 
-          <a className="hover:text-yellow-400 transition cursor-pointer">
-            Artistas
-          </a>
+py-3
 
 
-          <a className="hover:text-yellow-400 transition cursor-pointer">
-            Jogos
-          </a>
+flex
 
+items-center
 
-          <a className="hover:text-yellow-400 transition cursor-pointer">
-            Criadores
-          </a>
+justify-between
 
 
-          <a
-            className="
-            text-yellow-400
-            font-bold
-            cursor-pointer
-            "
-          >
-            Meu ID
-          </a>
+"
 
+>
 
-        </div>
 
 
 
@@ -207,146 +136,578 @@ export default function Header() {
 
 
 
-        {/* BOTÕES */}
 
+{/* LOGO */}
 
-        <div
-          className="
-          flex
-          items-center
-          gap-4
-          "
-        >
 
 
-          <button
-            className="
-            text-xl
-            hover:scale-110
-            transition
-            "
-            aria-label="Modo escuro"
-          >
-            🌙
-          </button>
+<div
 
+className="
 
+flex
 
-          <button
-            className="
-            text-xl
-            hover:scale-110
-            transition
-            "
-            aria-label="Acessibilidade"
-          >
-            🤟
-          </button>
+items-center
 
+gap-3
 
+"
 
+>
 
-          <button
 
-            onClick={() => setMenuOpen(!menuOpen)}
+<div
 
-            className="
-            md:hidden
-            text-2xl
-            "
+className="
 
-          >
+text-4xl
+md:text-5xl
 
-            ☰
+"
 
-          </button>
+>
 
+⛵
 
-        </div>
+</div>
 
 
 
-      </nav>
+<div>
 
 
 
+<h1
 
+className="
 
+cv-title
 
+text-xl
+md:text-3xl
 
-      {/* MENU MOBILE */}
+text-[#FFE51A]
 
+leading-none
 
+"
 
-      {
+>
 
-        menuOpen && (
+COPA VELA
 
-          <div
+</h1>
 
-            className="
-            absolute
-            top-24
-            left-6
-            right-6
-            md:hidden
-            rounded-2xl
-            bg-black/90
-            backdrop-blur-xl
-            border
-            border-white/20
-            p-6
-            text-white
-            "
 
-          >
 
+<p
 
-            <div
-              className="
-              flex
-              flex-col
-              gap-5
-              "
-            >
+className="
 
-              <a>
-                Programação
-              </a>
+text-[10px]
+md:text-xs
 
-              <a>
-                Artistas
-              </a>
+tracking-[0.35em]
 
-              <a>
-                Jogos
-              </a>
+font-black
 
-              <a>
-                Criadores
-              </a>
+text-[#14D9F5]
 
-              <a
-                className="
-                text-yellow-400
-                "
-              >
-                Meu ID
-              </a>
+"
 
+>
 
-            </div>
+PAULO AFONSO 2026
 
+</p>
 
-          </div>
 
-        )
+</div>
 
-      }
 
 
+</div>
 
-    </header>
+
+
+
+
+
+
+
+
+{/* MENU DESKTOP */}
+
+
+
+<div
+
+className="
+
+hidden
+
+xl:flex
+
+items-center
+
+gap-7
+
+uppercase
+
+font-black
+
+text-sm
+
+"
+
+>
+
+
+<a className="text-[#FFE51A] hover:text-[#14D9F5] transition cursor-pointer">
+
+Programação
+
+</a>
+
+
+<a className="text-[#FFE51A] hover:text-[#14D9F5] transition cursor-pointer">
+
+Artistas
+
+</a>
+
+
+<a className="text-[#FFE51A] hover:text-[#14D9F5] transition cursor-pointer">
+
+Jogos
+
+</a>
+
+
+<a className="text-[#FFE51A] hover:text-[#14D9F5] transition cursor-pointer">
+
+Criadores
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{/* AÇÕES */}
+
+
+
+<div
+
+className="
+
+flex
+
+items-center
+
+gap-2
+
+"
+
+>
+
+
+
+
+
+
+
+
+
+{/* DARK */}
+
+
+<button
+
+className="
+
+
+hidden
+
+lg:flex
+
+
+items-center
+
+gap-2
+
+
+h-12
+
+
+px-4
+
+
+rounded-2xl
+
+
+bg-[#9B74F7]/20
+
+
+border
+
+border-[#9B74F7]
+
+
+text-[#DCCFFF]
+
+
+font-black
+
+
+text-xs
+
+
+hover:scale-105
+
+
+transition
+
+
+"
+
+>
+
+
+<span className="text-xl">
+
+🌙
+
+</span>
+
+
+<span>
+
+DARK
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+
+
+
+{/* ACESSIBILIDADE */}
+
+
+
+<button
+
+
+className="
+
+flex
+
+items-center
+
+
+gap-2
+
+
+h-12
+
+
+px-4
+
+
+rounded-2xl
+
+
+bg-[#14D9F5]/20
+
+
+border
+
+border-[#14D9F5]
+
+
+text-[#14D9F5]
+
+
+font-black
+
+
+text-xs
+
+
+hover:scale-105
+
+
+transition
+
+
+"
+
+>
+
+
+<span className="text-xl">
+
+♿
+
+</span>
+
+
+
+<span className="hidden lg:block">
+
+ACESSO
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+
+
+
+{/* MENU */}
+
+
+
+<button
+
+
+onClick={()=>setMenuOpen(!menuOpen)}
+
+
+
+className="
+
+
+flex
+
+
+items-center
+
+
+gap-2
+
+
+h-12
+
+
+px-4
+
+
+rounded-2xl
+
+
+
+bg-[#FF3CA8]/20
+
+
+
+border
+
+border-[#FF3CA8]
+
+
+
+text-[#FF3CA8]
+
+
+
+font-black
+
+
+
+text-xs
+
+
+
+hover:scale-105
+
+
+
+transition
+
+
+
+"
+
+>
+
+
+<span className="text-2xl">
+
+☰
+
+</span>
+
+
+
+<span className="hidden lg:block">
+
+MENU
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+
+
+
+
+
+{/* MENU MOBILE */}
+
+
+
+{
+
+menuOpen && (
+
+
+<div
+
+
+className="
+
+
+mt-4
+
+
+rounded-[28px]
+
+
+bg-[#07000F]/95
+
+
+border
+
+border-[#FFE51A]/40
+
+
+backdrop-blur-xl
+
+
+p-7
+
+
+shadow-[0_0_50px_rgba(255,60,168,.35)]
+
+
+"
+
+>
+
+
+<div
+
+className="
+
+flex
+
+flex-col
+
+gap-5
+
+uppercase
+
+font-black
+
+text-xl
+
+"
+
+
+>
+
+
+<a className="text-[#FFE51A]">
+
+Programação
+
+</a>
+
+
+<a className="text-[#14D9F5]">
+
+Artistas
+
+</a>
+
+
+<a className="text-[#FF3CA8]">
+
+Jogos
+
+</a>
+
+
+<a className="text-[#A8F21D]">
+
+Criadores
+
+</a>
+
+
+<a className="text-[#FFE51A]">
+
+Meu ID
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+)
+
+}
+
+
+
+</header>
+
 
   );
 

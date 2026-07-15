@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Countdown from "./Countdown";
+import Reveal from "@/components/ui/Reveal";
 
 
 export default function Hero() {
+
 
   return (
 
@@ -13,52 +14,53 @@ export default function Hero() {
       className="
       relative
       min-h-screen
-      overflow-x-hidden
+      overflow-hidden
       flex
       items-center
       justify-center
-      bg-[#14D9F5]
+      bg-[#07000F]
       px-6
+      py-32
       "
 
     >
 
 
 
-      {/* FORMAS NEON */}
+
+
+      {/* TEXTURA */}
+
+      <div
+        className="
+        absolute
+        inset-0
+        halftone
+        opacity-30
+        "
+      />
+
+
+
+
+
+
+
+      {/* FORMAS GEOMÉTRICAS */}
 
 
       <div
 
         className="
-        absolute
-        top-[-120px]
-        left-[-120px]
-        w-[500px]
-        h-[300px]
-        bg-[#FF3CA8]
-        rotate-[25deg]
-        opacity-80
+        cv-shape
+        cv-triangle
+        top-20
+        left-[-80px]
+        float-slow
         "
 
       />
 
-
-
-      <div
-
-        className="
-        absolute
-        bottom-[-120px]
-        right-[-120px]
-        w-[550px]
-        h-[320px]
-        bg-[#A8F21D]
-        rotate-[-20deg]
-        opacity-80
-        "
-
-      />
 
 
 
@@ -68,12 +70,14 @@ export default function Hero() {
         className="
         absolute
         top-32
-        right-10
-        w-80
-        h-80
-        bg-[#9B74F7]
-        rotate-[25deg]
-        opacity-70
+        right-[-120px]
+        w-72
+        h-72
+        bg-[#FF3CA8]
+        rotate-45
+        opacity-20
+        blur-3xl
+        float-slow
         "
 
       />
@@ -82,7 +86,30 @@ export default function Hero() {
 
 
 
-      {/* HALFTONE */}
+      <div
+
+        className="
+        absolute
+        bottom-[-80px]
+        left-1/2
+        -translate-x-1/2
+        w-[500px]
+        h-[200px]
+        bg-[#14D9F5]
+        opacity-20
+        blur-[120px]
+        "
+
+      />
+
+
+
+
+
+
+
+
+      {/* CONFETES */}
 
 
       <div
@@ -90,11 +117,74 @@ export default function Hero() {
         className="
         absolute
         inset-0
-        halftone
-        opacity-30
+        pointer-events-none
         "
 
-      />
+      >
+
+
+        <span
+          className="
+          confetti
+          absolute
+          top-24
+          left-20
+          text-[#FFE51A]
+          "
+        >
+          ✦
+        </span>
+
+
+
+        <span
+          className="
+          confetti
+          absolute
+          top-40
+          right-20
+          text-[#FF3CA8]
+          "
+        >
+          ◆
+        </span>
+
+
+
+
+        <span
+          className="
+          confetti
+          absolute
+          bottom-40
+          left-32
+          text-[#14D9F5]
+          "
+        >
+          ✦
+        </span>
+
+
+
+
+        <span
+          className="
+          confetti
+          absolute
+          bottom-32
+          right-40
+          text-[#A8F21D]
+          "
+        >
+          ◆
+        </span>
+
+
+
+      </div>
+
+
+
 
 
 
@@ -104,39 +194,15 @@ export default function Hero() {
       {/* CONTEÚDO */}
 
 
-      <motion.div
 
-
-        initial={{
-
-          opacity:0,
-          y:40
-
-        }}
-
-
-        animate={{
-
-          opacity:1,
-          y:0
-
-        }}
-
-
-        transition={{
-
-          duration:1
-
-        }}
-
-
+      <div
 
         className="
         relative
-        z-20
+        z-10
+        w-full
+        max-w-6xl
         text-center
-        text-black
-        pt-20
         "
 
       >
@@ -147,140 +213,50 @@ export default function Hero() {
 
 
 
-        {/* BARQUINHO */}
+        <Reveal>
 
 
-
-        <motion.div
-
-
-          animate={{
-
-            x:[
-              -15,
-              15,
-              -15
-            ],
-
-
-            y:[
-              0,
-              -12,
-              0
-            ]
-
-          }}
-
-
-
-          transition={{
-
-            duration:4,
-            repeat:Infinity,
-            ease:"easeInOut"
-
-          }}
-
-
+        <p
 
           className="
-
-          relative
-          z-50
-          text-7xl
-          sm:text-8xl
-          md:text-[160px]
-          mb-[-20px]
-          drop-shadow-2xl
-
-          "
-
-        >
-
-          ⛵
-
-
-        </motion.div>
-
-
-
-
-
-
-
-        {/* ONDAS */}
-
-
-
-        <motion.div
-
-
-
-          animate={{
-
-            x:[
-              0,
-              20,
-              0
-            ]
-
-          }}
-
-
-
-          transition={{
-
-            duration:3,
-            repeat:Infinity,
-            ease:"easeInOut"
-
-          }}
-
-
-
-
-          className="
-
-          relative
-          z-40
-          text-3xl
-          sm:text-5xl
-          md:text-6xl
-          text-[#5820D6]
+          uppercase
+          tracking-[0.5em]
+          text-[#14D9F5]
           font-black
-          tracking-[0.2em]
-
+          text-xs
+          md:text-sm
           "
 
         >
 
-          ~~~~~~~~~
+          Paulo Afonso • Bahia • 2026
+
+        </p>
 
 
-        </motion.div>
-
-
-
-
-
+        </Reveal>
 
 
 
-        {/* TITULO */}
 
+
+
+
+
+
+        <Reveal delay={0.15}>
 
 
         <h1
 
-
           className="
-
           cv-title
+          mt-6
           text-7xl
-          sm:text-8xl
           md:text-[11rem]
-          leading-[0.8]
-
+          leading-[0.75]
+          text-[#FFE51A]
+          neon-yellow
           "
 
         >
@@ -289,225 +265,188 @@ export default function Hero() {
 
           <br />
 
-          VELA
+          <span
+
+            className="
+            text-[#FF3CA8]
+            "
+
+          >
+
+            VELA
+
+          </span>
 
 
         </h1>
 
 
+        </Reveal>
 
 
 
 
 
-        {/* ANO */}
 
 
 
-        <div
 
+        <Reveal delay={0.25}>
+
+
+        <h2
 
           className="
-
-          inline-block
-          mt-6
-          bg-black
+          cv-display
+          mt-8
+          text-4xl
+          md:text-7xl
           text-white
-          px-8
-          py-3
-          rotate-[-5deg]
-
+          tracking-widest
           "
 
         >
 
+          EXPERIENCE
 
           <span
-
-
             className="
-
-            text-4xl
-            sm:text-5xl
-            md:text-7xl
-            font-black
-
+            text-[#14D9F5]
             "
-
           >
 
             2026
 
-
           </span>
 
 
-
-        </div>
-
+        </h2>
 
 
+        </Reveal>
 
 
+
+
+
+
+
+
+
+        <Reveal delay={0.35}>
 
 
         <p
 
-
           className="
-
-          mt-8
+          mt-6
           text-lg
-          sm:text-xl
           md:text-3xl
-          font-black
-          uppercase
-
-          "
-
-        >
-
-          Onde o São Francisco
-          encontra a música.
-
-
-        </p>
-
-
-
-
-
-
-
-        <p
-
-
-          className="
-
-          mt-4
-          uppercase
-          tracking-[0.5em]
+          text-[#A8F21D]
           font-bold
-          text-sm
-
           "
 
         >
 
-          PAULO AFONSO
-
+          Onde o São Franscisco encontra a música.
 
         </p>
 
-
-
-
-
-
-
-        {/* COUNTDOWN */}
-
-
-
-        <Countdown />
-
-
-
-
-
-
-
-        {/* BOTÕES */}
 
 
 
 
         <div
 
-
           className="
-
-          mt-10
-          flex
-          flex-col
-          md:flex-row
-          gap-5
-          justify-center
-
+          mt-3
+          text-xs
+          md:text-sm
+          uppercase
+          tracking-[0.4em]
+          text-white/60
           "
 
         >
 
-
-
-          <button
-
-
-            className="
-
-            px-8
-            py-5
-            bg-black
-            text-white
-            font-black
-            uppercase
-            rotate-[-3deg]
-            hover:scale-105
-            transition
-
-            "
-
-          >
-
-            Entrar na experiência
-
-
-          </button>
-
-
-
-
-
-
-          <button
-
-
-            className="
-
-            px-8
-            py-5
-            bg-white
-            border-4
-            border-black
-            text-black
-            font-black
-            uppercase
-            rotate-[3deg]
-            hover:scale-105
-            transition
-
-            "
-
-          >
-
-            Criar Copa Vela ID
-
-
-          </button>
-
-
-
-
+          Festival • Cultura • Esporte • Experiência
 
         </div>
 
 
+        </Reveal>
 
 
 
 
 
-      </motion.div>
+
+
+
+
+        <Reveal delay={0.45}>
+
+
+        <div
+
+          className="
+          mt-10
+          "
+
+        >
+
+          <Countdown />
+
+        </div>
+
+
+        </Reveal>
+
+
+
+
+
+
+
+
+
+        <Reveal delay={0.6}>
+
+
+        <button
+
+          className="
+          mt-10
+          px-12
+          py-5
+          rounded-full
+          bg-[#FFE51A]
+          text-[#07000F]
+          font-black
+          uppercase
+          tracking-wider
+          shadow-[0_0_50px_rgba(255,229,26,.5)]
+          hover:scale-105
+          transition
+          "
+
+        >
+
+          Viva a experiência
+
+        </button>
+
+
+        </Reveal>
+
+
+
+
+
+
+
+      </div>
+
 
 
 

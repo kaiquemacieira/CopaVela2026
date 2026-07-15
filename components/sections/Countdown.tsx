@@ -11,21 +11,24 @@ export default function Countdown() {
     days: 0,
     hours: 0,
     minutes: 0,
-    seconds: 0,
+    seconds: 0
 
   });
+
+
 
 
 
   useEffect(() => {
 
 
-    const eventDate =
-      new Date("2026-08-28T18:00:00").getTime();
+    const eventDate = new Date("2026-09-04T18:00:00-03:00").getTime();
 
 
 
-    const interval = setInterval(() => {
+
+
+    function update() {
 
 
       const now =
@@ -38,7 +41,10 @@ export default function Countdown() {
 
 
 
-      if(distance <= 0){
+
+
+      if (distance <= 0) {
+
 
         setTime({
 
@@ -49,58 +55,107 @@ export default function Countdown() {
 
         });
 
+
         return;
+
 
       }
 
 
 
 
+
       setTime({
 
+
         days:
-        Math.floor(
-          distance /
-          (1000 * 60 * 60 * 24)
-        ),
+
+          Math.floor(
+            distance /
+            (1000 * 60 * 60 * 24)
+          ),
+
+
 
 
         hours:
-        Math.floor(
-          (distance /
-          (1000 * 60 * 60)) % 24
-        ),
+
+          Math.floor(
+            (distance /
+            (1000 * 60 * 60))
+            % 24
+          ),
+
+
 
 
 
         minutes:
-        Math.floor(
-          (distance /
-          (1000 * 60)) % 60
-        ),
+
+          Math.floor(
+            (distance /
+            (1000 * 60))
+            % 60
+          ),
+
+
+
 
 
 
         seconds:
-        Math.floor(
-          (distance /
-          1000) % 60
-        ),
+
+          Math.floor(
+            (distance /
+            1000)
+            % 60
+          )
+
+
 
       });
 
 
 
-    },1000);
+    }
 
 
 
-    return () =>
-      clearInterval(interval);
 
 
 
-  },[]);
+
+    update();
+
+
+
+
+
+    const timer =
+      window.setInterval(
+        update,
+        1000
+      );
+
+
+
+
+
+
+    return () => {
+
+      window.clearInterval(timer);
+
+    };
+
+
+
+
+  }, []);
+
+
+
+
 
 
 
@@ -108,32 +163,60 @@ export default function Countdown() {
 
   const boxes = [
 
+
     {
+
       value: time.days,
+
       label:"DIAS",
-      color:"#FF3CA8"
+
+      color:
+      "from-[#14D9F5] to-[#00C8FF]"
+
+
     },
 
 
+
     {
+
       value: time.hours,
+
       label:"HORAS",
-      color:"#9B74F7"
+
+      color:
+      "from-[#FF3CA8] to-[#9B74F7]"
+
+
     },
 
 
+
     {
+
       value: time.minutes,
+
       label:"MIN",
-      color:"#A8F21D"
+
+      color:
+      "from-[#9B74F7] to-[#5820D6]"
+
+
     },
+
 
 
     {
+
       value: time.seconds,
+
       label:"SEG",
-      color:"#FFE51A"
-    },
+
+      color:
+      "from-[#A8F21D] to-[#FFE51A]"
+
+
+    }
 
 
   ];
@@ -142,108 +225,215 @@ export default function Countdown() {
 
 
 
+
+
+
+
   return (
 
 
-    <div
+    <section
 
       className="
-      mt-12
-      flex
-      justify-center
-      gap-3
-      md:gap-6
+      mt-8
+      w-full
       "
 
     >
 
 
 
-      {boxes.map((item)=>(
+      <div
 
+        className="
+        flex
+        justify-center
+        gap-2
+        md:gap-5
+        "
 
-        <div
-
-          key={item.label}
-
-          style={{
-            backgroundColor:item.color
-          }}
-
-          className="
-          w-20
-          md:w-32
-          h-24
-          md:h-36
-          flex
-          flex-col
-          justify-center
-          items-center
-          rotate-[-4deg]
-          border-4
-          border-black
-          shadow-xl
-          "
-
-        >
-
-
-
-          <div
-
-            className="
-            text-4xl
-            md:text-7xl
-            leading-none
-            font-black
-            text-black
-            "
-
-          >
-
-            {
-              String(item.value)
-              .padStart(2,"0")
-            }
-
-
-          </div>
+      >
 
 
 
 
 
-          <div
+        {
 
-            className="
-            mt-2
-            text-xs
-            md:text-sm
-            font-black
-            tracking-widest
-            text-black
-            "
-
-          >
-
-            {item.label}
-
-
-          </div>
+          boxes.map((item)=>(
 
 
 
-
-        </div>
-
+            <div
 
 
-      ))}
+              key={item.label}
 
 
 
+              className={`
 
-    </div>
+              w-[72px]
+
+              md:w-28
+
+
+              rounded-2xl
+
+
+              bg-gradient-to-br
+
+
+              ${item.color}
+
+
+              p-3
+
+              md:p-5
+
+
+
+              shadow-[0_0_25px_rgba(255,229,26,.35)]
+
+
+              text-center
+
+
+              relative
+
+
+              overflow-hidden
+
+
+              `}
+
+
+            >
+
+
+
+
+
+
+
+              <div
+
+                className="
+                absolute
+                inset-0
+                bg-[#07000F]/20
+                "
+
+              />
+
+
+
+
+
+
+
+
+
+              <div
+
+
+                className="
+                relative
+                z-10
+
+
+                text-2xl
+                md:text-5xl
+
+
+                font-black
+
+
+                text-[#07000F]
+
+                "
+
+              >
+
+
+
+                {
+                  String(item.value)
+                  .padStart(2,"0")
+                }
+
+
+
+              </div>
+
+
+
+
+
+
+
+
+
+              <div
+
+
+                className="
+                relative
+                z-10
+
+
+                mt-1
+
+
+                text-[10px]
+                md:text-xs
+
+
+                font-black
+
+
+                tracking-widest
+
+
+                text-[#07000F]/70
+
+
+                "
+
+
+              >
+
+
+                {item.label}
+
+
+              </div>
+
+
+
+
+
+
+            </div>
+
+
+
+          ))
+
+
+        }
+
+
+
+
+      </div>
+
+
+
+
+
+    </section>
+
 
 
   );
