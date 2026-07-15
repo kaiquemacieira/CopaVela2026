@@ -1,22 +1,9 @@
-import Header from "@/components/layout/Header";
-import Hero from "@/components/sections/Hero";
-import Sponsors from "@/components/sections/Sponsors";
-
-
 export default function Home() {
-
   return (
-
-    <main>
-
-      <Header />
-
-      <Hero />
-
-      <Sponsors />
-
+    <main className="min-h-screen bg-red-500 flex items-center justify-center">
+      <h1 className="text-6xl font-bold text-white">
+        TESTE CELULAR
+      </h1>
     </main>
-
   );
-
 }

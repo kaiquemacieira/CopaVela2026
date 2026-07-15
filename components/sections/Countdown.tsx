@@ -2,144 +2,251 @@
 
 import { useEffect, useState } from "react";
 
+
 export default function Countdown() {
 
+
   const [time, setTime] = useState({
+
     days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
+
   });
+
 
 
   useEffect(() => {
 
-    const eventDate = new Date("2026-08-28T18:00:00").getTime();
+
+    const eventDate =
+      new Date("2026-08-28T18:00:00").getTime();
+
 
 
     const interval = setInterval(() => {
 
-      const now = new Date().getTime();
 
-      const distance = eventDate - now;
-
-
-      const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-      );
+      const now =
+        new Date().getTime();
 
 
-      const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-      );
+
+      const distance =
+        eventDate - now;
 
 
-      const minutes = Math.floor(
-        (distance / (1000 * 60)) % 60
-      );
+
+      if(distance <= 0){
+
+        setTime({
+
+          days:0,
+          hours:0,
+          minutes:0,
+          seconds:0
+
+        });
+
+        return;
+
+      }
 
 
-      const seconds = Math.floor(
-        (distance / 1000) % 60
-      );
 
 
       setTime({
-        days,
-        hours,
-        minutes,
-        seconds,
+
+        days:
+        Math.floor(
+          distance /
+          (1000 * 60 * 60 * 24)
+        ),
+
+
+        hours:
+        Math.floor(
+          (distance /
+          (1000 * 60 * 60)) % 24
+        ),
+
+
+
+        minutes:
+        Math.floor(
+          (distance /
+          (1000 * 60)) % 60
+        ),
+
+
+
+        seconds:
+        Math.floor(
+          (distance /
+          1000) % 60
+        ),
+
       });
+
 
 
     },1000);
 
 
-    return () => clearInterval(interval);
+
+    return () =>
+      clearInterval(interval);
+
 
 
   },[]);
 
 
 
+
+
   const boxes = [
+
     {
       value: time.days,
-      label:"DIAS"
+      label:"DIAS",
+      color:"#FF3CA8"
     },
+
+
     {
       value: time.hours,
-      label:"HORAS"
+      label:"HORAS",
+      color:"#9B74F7"
     },
+
+
     {
       value: time.minutes,
-      label:"MIN"
+      label:"MIN",
+      color:"#A8F21D"
     },
+
+
     {
       value: time.seconds,
-      label:"SEG"
+      label:"SEG",
+      color:"#FFE51A"
     },
+
+
   ];
+
+
+
 
 
   return (
 
+
     <div
+
       className="
       mt-12
       flex
       justify-center
       gap-3
-      md:gap-5
+      md:gap-6
       "
+
     >
+
+
 
       {boxes.map((item)=>(
 
+
         <div
+
           key={item.label}
+
+          style={{
+            backgroundColor:item.color
+          }}
+
           className="
           w-20
-          md:w-28
-          rounded-2xl
-          bg-white/10
-          backdrop-blur-md
-          border
-          border-white/20
-          p-4
+          md:w-32
+          h-24
+          md:h-36
+          flex
+          flex-col
+          justify-center
+          items-center
+          rotate-[-4deg]
+          border-4
+          border-black
+          shadow-xl
           "
+
         >
 
+
+
           <div
+
             className="
-            text-3xl
-            md:text-5xl
+            text-4xl
+            md:text-7xl
+            leading-none
             font-black
-            text-yellow-400
+            text-black
             "
+
           >
-            {String(item.value).padStart(2,"0")}
+
+            {
+              String(item.value)
+              .padStart(2,"0")
+            }
+
+
           </div>
+
+
+
 
 
           <div
+
             className="
-            text-xs
-            text-white/70
             mt-2
+            text-xs
+            md:text-sm
+            font-black
+            tracking-widest
+            text-black
             "
+
           >
+
             {item.label}
+
+
           </div>
+
+
 
 
         </div>
 
+
+
       ))}
+
+
 
 
     </div>
 
+
   );
+
 
 }

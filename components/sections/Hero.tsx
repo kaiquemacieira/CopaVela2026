@@ -9,145 +9,253 @@ export default function Hero() {
   return (
 
     <section
+
       className="
       relative
       min-h-screen
-      overflow-hidden
+      overflow-x-hidden
       flex
       items-center
       justify-center
-      bg-gradient-to-b
-      from-blue-700
-      via-blue-950
-      to-black
+      bg-[#14D9F5]
       px-6
       "
+
     >
 
 
-      {/* brilho do sol */}
+
+      {/* FORMAS NEON */}
+
 
       <div
+
         className="
         absolute
-        top-24
-        left-1/2
-        -translate-x-1/2
-        w-96
-        h-96
-        rounded-full
-        bg-yellow-400/20
-        blur-3xl
+        top-[-120px]
+        left-[-120px]
+        w-[500px]
+        h-[300px]
+        bg-[#FF3CA8]
+        rotate-[25deg]
+        opacity-80
         "
+
       />
 
 
 
-      {/* luz de palco */}
-
       <div
+
         className="
         absolute
-        bottom-0
-        left-0
-        w-full
-        h-64
-        bg-gradient-to-t
-        from-black
-        to-transparent
+        bottom-[-120px]
+        right-[-120px]
+        w-[550px]
+        h-[320px]
+        bg-[#A8F21D]
+        rotate-[-20deg]
+        opacity-80
         "
+
       />
+
+
+
+
+      <div
+
+        className="
+        absolute
+        top-32
+        right-10
+        w-80
+        h-80
+        bg-[#9B74F7]
+        rotate-[25deg]
+        opacity-70
+        "
+
+      />
+
+
+
+
+
+      {/* HALFTONE */}
+
+
+      <div
+
+        className="
+        absolute
+        inset-0
+        halftone
+        opacity-30
+        "
+
+      />
+
+
 
 
 
 
       {/* CONTEÚDO */}
 
+
       <motion.div
 
+
         initial={{
+
           opacity:0,
           y:40
+
         }}
+
 
         animate={{
+
           opacity:1,
           y:0
+
         }}
 
+
         transition={{
+
           duration:1
+
         }}
+
+
 
         className="
         relative
-        z-10
+        z-20
         text-center
-        text-white
-        pt-24
+        text-black
+        pt-20
         "
+
       >
 
 
 
 
-        {/* BARCO */}
+
+
+
+        {/* BARQUINHO */}
+
+
 
         <motion.div
 
+
           animate={{
-            x:[-10,10,-10],
-            y:[0,-8,0]
+
+            x:[
+              -15,
+              15,
+              -15
+            ],
+
+
+            y:[
+              0,
+              -12,
+              0
+            ]
+
           }}
 
+
+
           transition={{
+
             duration:4,
             repeat:Infinity,
             ease:"easeInOut"
+
           }}
 
 
+
           className="
+
           relative
           z-50
           text-7xl
-          mb-[-10px]
-          translate-y-8
+          sm:text-8xl
+          md:text-[160px]
+          mb-[-20px]
+          drop-shadow-2xl
+
           "
+
         >
 
           ⛵
 
+
         </motion.div>
+
+
+
 
 
 
 
         {/* ONDAS */}
 
+
+
         <motion.div
 
+
+
           animate={{
-            x:[0,20,0]
+
+            x:[
+              0,
+              20,
+              0
+            ]
+
           }}
 
+
+
           transition={{
+
             duration:3,
             repeat:Infinity,
             ease:"easeInOut"
+
           }}
 
+
+
+
           className="
+
           relative
           z-40
-          text-blue-300/70
           text-3xl
-          tracking-widest
-          -mb-3
+          sm:text-5xl
+          md:text-6xl
+          text-[#5820D6]
+          font-black
+          tracking-[0.2em]
+
           "
+
         >
 
-          ~~~~~~~~
+          ~~~~~~~~~
+
 
         </motion.div>
 
@@ -156,28 +264,32 @@ export default function Hero() {
 
 
 
+
+
+        {/* TITULO */}
+
+
+
         <h1
+
+
           className="
-          relative
-          z-20
-          text-5xl
-          md:text-8xl
-          font-black
-          tracking-tight
+
+          cv-title
+          text-7xl
+          sm:text-8xl
+          md:text-[11rem]
+          leading-[0.8]
+
           "
+
         >
 
-          COPA VELA
+          COPA
 
           <br />
 
-          <span
-            className="
-            text-yellow-400
-            "
-          >
-            EXPERIENCE
-          </span>
+          VELA
 
 
         </h1>
@@ -186,35 +298,114 @@ export default function Hero() {
 
 
 
-        <p
+
+
+        {/* ANO */}
+
+
+
+        <div
+
+
           className="
+
+          inline-block
           mt-6
-          text-xl
-          md:text-2xl
-          text-white/80
+          bg-black
+          text-white
+          px-8
+          py-3
+          rotate-[-5deg]
+
           "
+
         >
-          Onde o São Francisco encontra a música.
+
+
+          <span
+
+
+            className="
+
+            text-4xl
+            sm:text-5xl
+            md:text-7xl
+            font-black
+
+            "
+
+          >
+
+            2026
+
+
+          </span>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <p
+
+
+          className="
+
+          mt-8
+          text-lg
+          sm:text-xl
+          md:text-3xl
+          font-black
+          uppercase
+
+          "
+
+        >
+
+          Onde o São Francisco
+          encontra a música.
+
+
         </p>
 
 
 
 
 
+
+
         <p
+
+
           className="
-          mt-3
-          text-sm
+
+          mt-4
           uppercase
           tracking-[0.5em]
-          text-white/60
+          font-bold
+          text-sm
+
           "
+
         >
-          PAULO AFONSO 2026
+
+          PAULO AFONSO
+
+
         </p>
 
 
 
+
+
+
+
+        {/* COUNTDOWN */}
 
 
 
@@ -226,50 +417,85 @@ export default function Hero() {
 
 
 
+        {/* BOTÕES */}
+
+
+
+
         <div
+
+
           className="
+
           mt-10
           flex
           flex-col
           md:flex-row
-          gap-4
+          gap-5
           justify-center
+
           "
+
         >
 
 
+
           <button
+
+
             className="
+
             px-8
-            py-4
-            rounded-full
-            bg-yellow-400
-            text-black
-            font-bold
+            py-5
+            bg-black
+            text-white
+            font-black
+            uppercase
+            rotate-[-3deg]
             hover:scale-105
             transition
+
             "
+
           >
+
             Entrar na experiência
+
+
           </button>
+
 
 
 
 
 
           <button
+
+
             className="
+
             px-8
-            py-4
-            rounded-full
-            border
-            border-white/30
-            hover:bg-white/10
+            py-5
+            bg-white
+            border-4
+            border-black
+            text-black
+            font-black
+            uppercase
+            rotate-[3deg]
+            hover:scale-105
             transition
+
             "
+
           >
+
             Criar Copa Vela ID
+
+
           </button>
+
+
 
 
 
@@ -279,7 +505,10 @@ export default function Hero() {
 
 
 
+
+
       </motion.div>
+
 
 
 

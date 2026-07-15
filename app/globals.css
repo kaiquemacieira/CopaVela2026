@@ -1,36 +1,106 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #050B14;
 
-  --primary: #0066B3;
-  --secondary: #159947;
-  --accent: #F5B400;
+  --cv-cyan: #14D9F5;
+  --cv-purple: #9B74F7;
+  --cv-pink: #FF3CA8;
+  --cv-green: #A8F21D;
+  --cv-yellow: #FFE51A;
+
+  --cv-blue: #00C8FF;
+  --cv-dark-purple: #5820D6;
+  --cv-orange: #FF6A00;
+
+  --background: #14D9F5;
+  --foreground: #050505;
+
 }
+
+
 
 .dark {
-  --background: #050B14;
+
+  --background: #050505;
   --foreground: #ffffff;
 
-  --primary: #00A6FF;
-  --secondary: #159947;
-  --accent: #F5B400;
 }
+
+
 
 
 * {
-  box-sizing: border-box;
+
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
 }
+
 
 
 html {
-  scroll-behavior: smooth;
+
+  scroll-behavior:smooth;
+
 }
 
 
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  background:
+  var(--background);
+
+  color:
+  var(--foreground);
+
+  font-family:
+  'Poppins',
+  sans-serif;
+
+  overflow-x:hidden;
+
+}
+
+
+
+/* títulos de festival */
+
+.cv-title {
+
+  font-family:
+  'Anton',
+  sans-serif;
+
+  text-transform:
+  uppercase;
+
+  letter-spacing:
+  0.03em;
+
+}
+
+
+
+/* textura estilo pôster */
+
+.halftone {
+
+  background-image:
+  radial-gradient(
+    rgba(0,0,0,.15) 1px,
+    transparent 1px
+  );
+
+  background-size:
+  8px 8px;
+
 }
